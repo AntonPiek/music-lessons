@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Music lesson register</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data:">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lessons">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#141216" media="(prefers-color-scheme:dark)">
+<style>
+@font-face{font-family:Lexend;src:url(lexend.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141216);--ink:light-dark(#1c1720,#f5f1f6);--soft:light-dark(#625a68,#b5abba);--line:light-dark(#ddd6e0,#3a343f);--field:light-dark(#fff,#211d25);--red:light-dark(#bd1730,#8e1226);--blue:light-dark(#1d3f94,#17306f);--sun:#ffd23f;--bad:light-dark(#b01226,#ff8d9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:9px 16px;background:none;touch-action:manipulation}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #1c1720}
+h1,h2,h3,p,ul{margin:0;padding:0}
+header{padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;max-width:1240px;margin:auto}
+h1{font-size:20px;flex:1 1 180px}
+#terms{display:flex;gap:8px;flex:1 1 260px}
+select,input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px;font-size:16px}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
+.line{border:1.5px solid var(--line)}
+#terms button{flex:none}
+.main{background:var(--ink);color:var(--bg);font-weight:500}
+#note{background:var(--sun);color:#1c1720;padding:10px 16px}
+#kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.kid{color:#fff;padding:22px 16px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.drums{background:var(--red)}.violin{background:var(--blue)}
+.kid>svg{position:absolute;right:-18px;top:-8px;width:180px;height:180px}
+.kid>*:not(svg){position:relative;width:100%;max-width:560px;margin-inline:auto}
+.top{min-height:132px;padding-right:135px}
+h2{font-size:34px;line-height:1.05}
+.big{font-size:19px;margin-top:10px}.big b{font-size:44px;line-height:1}
+.toks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 4px}
+.tok{padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;line-height:1.2;color:#fff}
+.tok i{font-style:normal;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-size:18px;font-weight:700}
+.tok svg{width:24px;height:24px}
+.done i{background:#fff}.drums .done i{color:#bd1730}.violin .done i{color:#1d3f94}
+.due i,.owed i{background:var(--sun);border-color:var(--sun);color:#1c1720}
+.lost i{opacity:.6;text-decoration:line-through}
+.add i{border-style:dashed}
+.act{background:#fff;color:#1c1720;border-radius:16px;padding:14px;display:grid;gap:10px}
+.act p{font-weight:500}.act small{display:block;font-weight:400;font-size:14px;color:#544b5a}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 120px}
+.act .main{background:#1c1720;color:#fff}.act .line{border-color:#a79eac}
+.old{border:1.5px solid #fff;text-align:left;color:#fff}
+.wrap{max-width:1240px;margin:auto;padding:28px 16px 48px;display:grid;gap:16px}
+h3{font-size:24px;line-height:1.1}
+label.file{position:relative;border-radius:12px;min-height:44px;place-items:center;font-weight:400;padding:9px 16px}label.file input{position:absolute;inset:0;opacity:0;height:100%}label.file:focus-within{outline:3px solid var(--sun)}
+#log{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
+#log li{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:2px}
+.soft{color:var(--soft);font-size:15px}
+#install ol{padding-left:22px;margin:14px 0;display:grid;gap:8px;font-size:18px}#install{max-width:620px;margin:auto;padding:0 16px 48px}#install svg{width:100%;height:210px;display:block}
+#start{max-width:620px;margin:auto;padding:12px 16px 48px}
+#start svg{width:100%;height:210px;display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;margin:0 -16px 24px}.hero div:first-child{background:var(--red)}.hero div:last-child{background:var(--blue)}
+form{display:grid;gap:14px}
+label,legend{font-weight:500;display:grid;gap:5px;padding:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+fieldset+fieldset,.kidset{border-top:1px solid var(--line);padding-top:14px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:10px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;display:block;font-weight:400}
+.pick input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.pick span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.pick input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px}.check input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ink)}
+dialog{border:0;background:var(--bg);color:var(--ink);width:min(100%,520px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+dialog::backdrop{background:#0009}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+#sheet{display:grid;gap:14px}
+.head{display:flex;align-items:start;gap:10px}.head h3{flex:1;padding-top:8px}
+.stack{display:grid;gap:8px}
+.danger{color:var(--bad);border:1.5px solid var(--line)}
+#err{color:var(--bad);font-weight:500}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:480px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9}
+#load{padding:60px 16px;text-align:center}
+</style></head><body>
+<header><h1>Music lesson register</h1>
+<div id="terms" hidden><select id="term" aria-label="Term"></select><button class="line" id="newterm">New term</button></div></header>
+<p id="note" role="status" hidden></p>
+<p id="load">Opening the register…</p>
+<main>
+<section id="install" hidden><div class="hero"><div id="i1"></div><div id="i2"></div></div><h3>Add this app to your Home Screen</h3><ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Tap Add to Home Screen, then Add.</li><li>Open Lessons from its new icon.</li></ol><p class="soft">Your lessons are kept inside the installed app, so start there and not on this page.</p></section>
+<section id="start" hidden><div class="hero"><div id="h1"></div><div id="h2"></div></div><div id="startform"></div></section>
+<div id="reg" hidden><div id="kids"></div>
+<div class="wrap"><h3>Rescheduled this term</h3><p class="soft" id="tally"></p><ul id="log"></ul>
+<div class="row"><button class="line" id="copy">Copy term summary</button><button class="line" id="edit">Term settings</button></div></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div id="sheet"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KIDS=[{id:'drums',name:'Drums',what:'Drums'},{id:'violin',name:'Violin',what:'Violin'}],REASONS=['Sick','School event','Family plans','Holiday','Teacher unavailable'];
+const ART={drums:`<svg viewBox="0 0 180 180" aria-hidden="true"><ellipse cx="96" cy="150" rx="66" ry="14" fill="#0003"/><path d="M32 76v58c0 14 29 24 64 24s64-10 64-24V76z" fill="#f6f2ea"/><path d="M118 98v58c25-3 42-12 42-22V76z" fill="#d3cbc0"/><g stroke="#8b8791" stroke-width="5"><path d="M52 96v46M96 104v50M140 96v46"/></g><path d="M30 128c0 14 30 25 66 25s66-11 66-25v9c0 14-30 25-66 25s-66-11-66-25z" fill="#b9b6c0"/><ellipse cx="96" cy="78" rx="67" ry="26" fill="#b9b6c0"/><ellipse cx="96" cy="74" rx="67" ry="26" fill="#e9e7ee"/><ellipse cx="96" cy="74" rx="59" ry="21" fill="#fffdf7"/><path d="M155 68a59 21 0 0 1-90 24 80 30 0 0 0 90-24z" fill="#ece5d8"/><g stroke-linecap="round" stroke-width="7"><path d="M78 74 24 24" stroke="#e8b566"/><path d="M106 70 166 18" stroke="#d69a45"/></g><ellipse cx="80" cy="75" rx="7" ry="5" fill="#e8b566"/><ellipse cx="104" cy="71" rx="7" ry="5" fill="#d69a45"/></svg>`,
+violin:`<svg viewBox="0 0 180 180" aria-hidden="true"><g transform="rotate(28 90 90)"><path id="b" d="M90 70c-22 0-31 9-31 23 0 11 9 13 9 21s-15 10-15 29c0 21 16 31 37 31s37-10 37-31c0-19-15-21-15-29s9-10 9-21c0-14-9-23-31-23z" fill="#d9822b"/><path d="M90 70c22 0 31 9 31 23 0 11-9 13-9 21s15 10 15 29c0 21-16 31-37 31 18-8 24-20 22-34-2-12-10-16-10-26 0-14 8-18 6-28-2-9-8-14-18-16z" fill="#b45f17"/><path d="M84 6h12v116H84z" fill="#2a1a14"/><path d="M82 4c0-10 16-10 16 0s-3 12-3 18H85c0-6-3-8-3-18z" fill="#7a3d12"/><path d="M76 8h28M76 17h28" stroke="#2a1a14" stroke-width="5" stroke-linecap="round"/><path d="M83 146h14l-3 24h-8z" fill="#2a1a14"/><path d="M78 134h24v5H78z" fill="#f3d9a4"/><path d="M87 20v128M91 20v128M95 20v128" stroke="#f8eed6" stroke-width="1"/><path d="M72 118c-6 2 2 14-4 18M108 118c6 2-2 14 4 18" fill="none" stroke="#2a1a14" stroke-width="3" stroke-linecap="round"/></g><path d="M20 158 158 58" stroke="#f3d9a4" stroke-width="3"/><path d="M18 154 156 52" stroke="#7a3d12" stroke-width="5" stroke-linecap="round"/></svg>`};
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5 9-12"/></svg>';
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),day=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(s,o)=>{const d=day(s);return isNaN(d)?'no date':d.toLocaleDateString('en-GB',o)},long=s=>s?fmt(s,{weekday:'short',day:'numeric',month:'short'}):'no date yet',short=s=>fmt(s,{day:'numeric',month:'short'});
+const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
+const when=l=>long(l.date)+(l.date&&l.time?', '+l.time:'');
+const isDue=l=>{if(l.status!=='planned')return false;const n=new Date(),t=iso(n);return l.date<t||l.date===t&&(l.time||'00:00')<=pad(n.getHours())+':'+pad(n.getMinutes())};
+const kidOf=id=>KIDS.find(k=>k.id===id),moves=l=>Array.isArray(l.moves)?l.moves:[],who=b=>b==='teacher'?'Teacher':'Us';
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+// All data lives in this phone's localStorage under one key.
+const KEY='music-register-v1';let store={docs:{},names:{}};const subs=[];
+const read=()=>{const s=localStorage.getItem(KEY);if(s){const v=JSON.parse(s);if(v&&v.docs)store={docs:v.docs,names:v.names||{}}}};
+const flush=next=>{try{localStorage.setItem(KEY,JSON.stringify(next))}catch{throw{message:'This phone could not save. Free up some storage and try again.'}}store=next};
+const fire=()=>subs.forEach(f=>f());
+const change=(p,v)=>{const docs={...store.docs};if(v)docs[p]=v;else delete docs[p];flush({...store,docs});fire()};
+const local={doc:p=>({set:async v=>change(p,v),update:async v=>{if(!store.docs[p])throw{message:'That lesson no longer exists.'};change(p,{...store.docs[p],...v})},delete:async()=>change(p,null)}),
+collection:c=>({onSnapshot:f=>{const go=()=>f({docs:Object.entries(store.docs).filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),data:()=>structuredClone(v)})),empty:false,metadata:{fromCache:false}});subs.push(go);go()}})};
+let named=false;const useNames=()=>{for(const k of KIDS){k.name=store.names[k.id]||k.what}named=KIDS.every(k=>store.names[k.id])},setNames=n=>{flush({...store,names:n});useNames();draw()};
+let db,terms=[],lessons=[],got={},cur=null,open=null,busy=false,tt;
+try{cur=localStorage.getItem('term')}catch{}
+const of=(t,k)=>lessons.filter(l=>l.term===t&&l.kid===k).sort((a,b)=>a.no-b.no);
+const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)};
+const note=m=>{$('note').textContent=m||'';$('note').hidden=!m};
+const less=l=>{const{id,...r}=l;return r};
+
+function kidBand(k){
+  const ls=of(cur,k.id),c=s=>ls.filter(l=>l.status===s).length,had=c('done'),due=ls.filter(isDue).sort((a,b)=>a.date<b.date?-1:1)[0],owed=ls.find(l=>l.status==='owed');
+  const next=ls.filter(l=>l.status==='planned'&&!isDue(l)).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1)[0];
+  const T=terms.find(t=>t.id===cur),old=terms.filter(t=>t.created<T.created).map(t=>[t,of(t.id,k.id).filter(l=>l.status==='planned'||l.status==='owed').length]).filter(x=>x[1]);
+  let act='';
+  if(due)act+=`<div class="act"><p>Did lesson ${esc(due.no)} happen?<small>${esc(when(due))}</small></p><div class="row"><button class="main" data-a="done" data-id="${esc(due.id)}">Yes</button><button class="line" data-a="move" data-id="${esc(due.id)}">No, reschedule</button></div></div>`;
+  if(owed)act+=`<div class="act"><p>Lesson ${esc(owed.no)} still needs a new date</p><div class="row"><button class="main" data-a="book" data-id="${esc(owed.id)}">Book a date</button></div></div>`;
+  if(!due&&next)act+=`<div class="act"><p>Next lesson<small>${esc(when(next))}</small></p><div class="row"><button class="line" data-a="move" data-id="${esc(next.id)}">Reschedule</button></div></div>`;
+  if(!due&&!owed&&!next&&ls.length)act+=`<div class="act"><p>${c('lost')?plural(c('lost'),'lesson')+' lost this term':'All lessons received'}</p></div>`;
+  const toks=ls.map(l=>{const s=isDue(l)?'due':l.status,m=moves(l).length;return `<button class="tok ${esc(s)}" data-a="open" data-id="${esc(l.id)}" aria-label="Lesson ${esc(l.no)}, ${esc(when(l))}, ${({due:'needs confirming',done:'happened',owed:'needs a new date',lost:'lost',planned:'booked'})[s]||''}${m?', rescheduled':''}"><i>${s==='done'?TICK:s==='due'?'?':s==='owed'?'!':esc(l.no)}</i>${l.status==='owed'?'No date':l.status==='lost'?'Lost':esc(short(l.date))}${m?'<br>moved':''}</button>`}).join('');
+  return `<section class="kid ${k.id}">${ART[k.id]}<div class="top"><h2>${esc(k.name)}</h2><p>${k.what}</p><p class="big"><b>${had}</b> of ${ls.length} received</p></div><div class="toks">${toks}<button class="tok add" data-a="extra" data-id="${k.id}" aria-label="Add a lesson for ${esc(k.name)}"><i>+</i>Add</button></div>${act}${old.map(([t,n])=>`<button class="old" data-a="goto" data-id="${esc(t.id)}">${plural(n,'lesson')} still open from ${esc(t.name)}</button>`).join('')}</section>`}
+
+function draw(){
+  if(!got.t||!got.l)return;
+  $('load').hidden=true;
+  if(!terms.some(t=>t.id===cur))cur=terms[0]?.id||null;
+  const any=!!cur;$('terms').hidden=$('reg').hidden=!any;$('start').hidden=any;
+  if(!any){if(!$('startform').innerHTML){$('h1').innerHTML=ART.drums;$('h2').innerHTML=ART.violin;$('startform').innerHTML='<h3 style="margin-bottom:6px">Set up your first term</h3><p class="soft" style="margin-bottom:18px">Pick each first lesson. The weekly dates fill in from there.</p>'+termForm()+'<p class="soft" style="margin:22px 0 8px">Moving from another phone?</p>'+restoreBtn;wire()}return}
+  $('startform').innerHTML='';
+  $('term').innerHTML=terms.map(t=>`<option value="${esc(t.id)}"${t.id===cur?' selected':''}>${esc(t.name)}</option>`).join('');
+  $('kids').innerHTML=KIDS.map(kidBand).join('');
+  const mv=KIDS.flatMap(k=>of(cur,k.id).flatMap(l=>moves(l).map(m=>({m,l,k})))).sort((a,b)=>a.m.at<b.m.at?1:-1),n=b=>mv.filter(x=>x.m.by===b).length;
+  $('tally').textContent=mv.length?`${n('me')} by us, ${n('teacher')} by the teacher`:'Nothing rescheduled yet. Changes and their reasons will be listed here.';
+  $('log').innerHTML=mv.map(({m,l,k})=>`<li><b>${esc(k.name)}, lesson ${esc(l.no)}</b><span>${esc(long(m.from))} to ${esc(long(m.to))}</span><span class="soft">${who(m.by)}: ${esc(m.reason||'no reason given')}</span></li>`).join('');
+}
+const last=(k,f)=>{for(const t of terms){const l=of(t.id,k)[0];if(l)return l[f]}return''};
+const termForm=()=>`<form id="tf"><label>Term name<input id="tname" required maxlength="40" placeholder="Term 1, ${new Date().getFullYear()+(new Date().getMonth()>10?1:0)}"></label>${KIDS.map(k=>`<fieldset class="kidset"><legend>${k.what}</legend><label>Child's name<input id="k-${k.id}" required maxlength="30" autocomplete="off" value="${named?esc(k.name):''}"></label><div class="two"><label>First lesson<input type="date" id="d-${k.id}" required></label><label>Time<input type="time" id="t-${k.id}" value="${esc(last(k.id,'time'))}"></label></div><label>Lessons paid for<input type="number" inputmode="numeric" id="n-${k.id}" min="1" max="30" value="9" required></label><p class="soft" id="p-${k.id}"></p></fieldset>`).join('')}<p id="err" role="alert"></p><button class="main">Create term</button></form>`;
+const restoreBtn='<label class="file line">Restore a backup<input type="file" id="rf" accept=".json,application/json"></label>';let pending=null;
+async function backup(){const f=new File([JSON.stringify({app:KEY,saved:new Date().toISOString(),...store})],'music-lessons-'+iso(new Date())+'.json',{type:'application/json'});
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});toast('Backup shared')}catch(e){if(e.name!=='AbortError')toast('The backup could not be shared.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);toast('Backup downloaded')}
+const D8=/^\d{4}-\d\d-\d\d$/,okDate=d=>d===null||D8.test(d);
+function check(v){if(v?.app!==KEY||!v.docs||typeof v.docs!=='object')throw 0;const docs={};for(const[p,d]of Object.entries(v.docs)){
+  if(/^terms\/[\w-]+$/.test(p)&&typeof d.name==='string'&&typeof d.created==='string')docs[p]={name:d.name,created:d.created};
+  else if(/^lessons\/[\w-]+$/.test(p)&&kidOf(d.kid)&&Number.isInteger(d.no)&&okDate(d.date)&&['planned','done','owed','lost'].includes(d.status)&&Array.isArray(d.moves)&&d.moves.every(m=>m&&okDate(m.from)&&okDate(m.to)))docs[p]=d;else throw 0}
+  return{docs,names:Object.fromEntries(KIDS.map(k=>[k.id,String(v.names?.[k.id]||k.what).slice(0,30)]))}}
+document.addEventListener('change',async e=>{if(e.target.id!=='rf'||!e.target.files[0])return;try{pending=check(JSON.parse(await e.target.files[0].text()))}catch{toast('That file is not a backup from this app.');e.target.value='';return}
+  if(terms.length){$('sheet').innerHTML=head('Restore this backup?')+'<p>It replaces everything now in the app.</p><button class="main" id="rok">Replace with backup</button>'}else apply()});
+function apply(){try{flush(pending)}catch(x){toast(x.message);return}pending=null;useNames();shut();cur=null;fire();draw();toast('Backup restored')}
+document.addEventListener('click',e=>{if(e.target.id==='bk')backup();if(e.target.id==='rok')apply()});
+let tid=null;
+function preview(){for(const k of KIDS){const d=$('d-'+k.id)?.value,n=+$('n-'+k.id)?.value;if($('p-'+k.id))$('p-'+k.id).textContent=d&&n>0?`Every ${fmt(d,{weekday:'long'})}, ${short(d)} to ${short(plus(d,7*(n-1)))}`:''}}
+function wire(){tid=null;$('tf').addEventListener('input',preview);$('tf').addEventListener('submit',e=>{e.preventDefault();save(async()=>{
+  const names={};tid??='t'+Date.now().toString(36);const name=$('tname').value.trim();if(!name)throw{message:'Give the term a name.'};
+  for(const k of KIDS){const n=$('k-'+k.id).value.trim();if(!n)throw{message:'Give each child a name.'};names[k.id]=n}
+  const jobs=KIDS.flatMap(k=>{const d=$('d-'+k.id).value,t=$('t-'+k.id).value,n=Math.min(30,Math.max(1,Math.round(+$('n-'+k.id).value)||9));return Array.from({length:n},(_,i)=>[`${tid}-${k.id}-${i+1}`,{term:tid,kid:k.id,no:i+1,date:plus(d,7*i),time:t,status:'planned',moves:[]}])});
+  const stale=lessons.filter(l=>l.term===tid&&!jobs.some(j=>j[0]===l.id));for(const l of stale)await db.doc('lessons/'+l.id).delete();
+  for(let i=0;i<jobs.length;i+=6)await Promise.all(jobs.slice(i,i+6).map(([id,v])=>db.doc('lessons/'+id).set(v)));
+  cur=tid;await db.doc('terms/'+tid).set({name,created:new Date().toISOString()});setNames(names);keep()},'Term created')})}
+const keep=()=>{try{localStorage.setItem('term',cur)}catch{}};
+async function save(fn,msg){if(busy)return;if(!db){toast('Saving is not available right now.');return}busy=true;document.querySelectorAll('form button,.act button,#sheet button').forEach(b=>b.disabled=true);
+  try{await fn();shut();toast(msg)}catch(e){const m=e?.code==='invalid_argument'?'You can view this register but not change it.':e?.code?'That did not save. Check your connection and try again.':e?.message||'That did not save. Try again.';if($('err'))$('err').textContent=m;else toast(m)}
+  busy=false;document.querySelectorAll('button:disabled').forEach(b=>b.disabled=false);draw()}
+const put=(l,ch,msg)=>save(()=>db.doc('lessons/'+l.id).update(ch),msg);
+const shut=()=>{open=null;if($('dlg').open)$('dlg').close();$('sheet').innerHTML=''};
+const head=t=>`<div class="head"><h3 id="dt">${t}</h3><button class="line" data-a="close">Close</button></div>`;
+const dateRow=(d,t)=>`<div class="two" id="dr"><label>Date<input type="date" id="fd" required value="${esc(d)}"></label><label>Time<input type="time" id="ft" value="${esc(t)}"></label></div>`;
+const btn=(a,id,t,c='line')=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
+function show(kind,id){
+  const l=lessons.find(x=>x.id===id),k=l&&kidOf(l.kid);let h='';
+  if(kind==='term')h=head('New term')+termForm();
+  else if(kind==='extra')h=head('Add a lesson for '+esc(kidOf(id).name))+`<form id="xf">${dateRow('',last(id,'time'))}<p class="soft">This adds one to the lessons paid for this term.</p><p id="err" role="alert"></p><button class="main">Add lesson</button></form>`;
+  else if(kind==='edit'){const t=terms.find(x=>x.id===cur);h=head('Term settings')+`<form id="ef"><label>Term name<input id="ename" required maxlength="40" value="${esc(t.name)}"></label>${KIDS.map(k=>`<label>${k.what}, child's name<input id="k-${k.id}" required maxlength="30" value="${esc(k.name)}"></label>`).join('')}<p id="err" role="alert"></p><button class="main">Save names</button></form><p class="soft">Lessons are saved only on this phone. Removing the app deletes them, so save a backup to Files or iCloud now and then.</p><button class="line" id="bk">Save a backup</button>`+restoreBtn+btn('delterm',cur,'Delete this term','danger')}
+  else if(!l)return;
+  else if(kind==='open'){const ms=moves(l);h=head(`${esc(k.name)}, lesson ${esc(l.no)}`)+`<p>${esc(when(l))}${l.status==='done'?'. Happened.':l.status==='lost'?'. Lost, will not be made up.':''}</p>`+(ms.length?`<div class="stack">${ms.map(m=>`<p class="soft">${esc(long(m.from))} to ${esc(long(m.to))}. ${who(m.by)}: ${esc(m.reason||'no reason given')}</p>`).join('')}</div>`:'')+`<div class="stack">`+
+    (l.status==='planned'?btn('done',id,'It happened','main')+btn('move',id,'Reschedule')+btn('fix',id,'Correct the date or time'):'')+
+    (l.status==='owed'?btn('book',id,'Book a date','main'):'')+
+    (l.status==='planned'||l.status==='owed'?btn('lost',id,'Lost, will not be made up'):btn('undo',id,'Undo, set back to open'))+
+    (ms.length&&(l.status==='planned'||l.status==='owed')?btn('unmove',id,'Undo last reschedule'):'')+btn('del',id,'Remove this lesson','danger')+'</div>'}
+  else if(kind==='move')h=head(`Reschedule ${esc(k.name)}, lesson ${esc(l.no)}`)+`<p class="soft">Was ${esc(when(l))}</p><form id="mf"><fieldset><legend>Who asked for the change?</legend><div class="pick">${[['me','Us'],['teacher','Teacher']].map(([v,t])=>`<label><input type="radio" name="by" id="by-${v}" value="${v}" required><span>${t}</span></label>`).join('')}</div></fieldset><fieldset><legend>Reason</legend><div class="pick">${REASONS.map((r,i)=>`<label><input type="radio" name="rs" id="rs-${i}" value="${r}"><span>${r}</span></label>`).join('')}</div><input id="why" maxlength="200" aria-label="Reason in your own words" placeholder="Or add your own details"></fieldset><fieldset><legend>New date</legend>${dateRow('',l.time)}<label class="check"><input type="checkbox" id="nodate">No new date yet</label></fieldset><p id="err" role="alert"></p><button class="main">Save change</button></form>`;
+  else if(kind==='book'||kind==='fix')h=head(kind==='book'?`Book ${esc(k.name)}, lesson ${esc(l.no)}`:'Correct the date')+(kind==='fix'?'<p class="soft">For fixing a mistake. This is not logged as a reschedule.</p>':'')+`<form id="bf">${dateRow(l.date||'',l.time)}<p id="err" role="alert"></p><button class="main">Save date</button></form>`;
+  open={kind,id};$('sheet').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+  if(kind==='term')wire();
+  $('nodate')?.addEventListener('change',e=>{$('dr').hidden=e.target.checked;$('fd').disabled=e.target.checked});
+}
+$('sheet').addEventListener('submit',e=>{const f=e.target.id;if(f==='tf')return;e.preventDefault();const{id}=open,l=lessons.find(x=>x.id===id);
+  if(f==='mf'){const nd=$('nodate').checked,to=nd?null:$('fd').value,why=[document.querySelector('[name=rs]:checked')?.value,$('why').value.trim()].filter(Boolean).join(', '),time=$('ft').value;
+    if(!nd&&to===l.date&&time===l.time){$('err').textContent='That is the same date and time. Pick a new one.';return}
+    put(l,{date:to,time:nd?l.time:time,status:nd?'owed':'planned',moves:[...moves(l),{from:l.date,fromTime:l.time||'',to,by:document.querySelector('[name=by]:checked').value,reason:why,at:new Date().toISOString()}]},nd?'Saved. Needs a new date.':'Lesson rescheduled')}
+  if(f==='bf'){const date=$('fd').value,ms=moves(l).map(m=>({...m}));if(ms.length)ms[ms.length-1].to=date;put(l,{date,time:$('ft').value,status:'planned',moves:ms},'Date saved')}
+  if(f==='xf'){const no=Math.max(0,...of(cur,id).map(x=>x.no))+1,t=cur,date=$('fd').value,time=$('ft').value;save(()=>db.doc(`lessons/${t}-${id}-${no}`).set({term:t,kid:id,no,date,time,status:'planned',moves:[]}),'Lesson added')}
+  if(f==='ef'){const name=$('ename').value.trim(),t=cur,n=Object.fromEntries(KIDS.map(k=>[k.id,$('k-'+k.id).value.trim()||k.name]));if(name)save(async()=>{await db.doc('terms/'+t).update({name});setNames(n)},'Names saved')}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;const a=b.dataset.a,id=b.dataset.id,l=lessons.find(x=>x.id===id);
+  if((a==='del'||a==='delterm')&&!b.dataset.sure){b.dataset.sure=1;b.textContent=a==='del'?'Tap again to remove it for good':'Tap again to delete the term and all its lessons';return}
+  if(a==='close')shut();
+  else if(a==='goto'){cur=id;keep();draw();scrollTo(0,0)}
+  else if(a==='done')put(l,{status:'done'},'Marked as received');
+  else if(a==='lost')put(l,{status:'lost'},'Marked as lost');
+  else if(a==='undo')put(l,{status:l.date?'planned':'owed'},'Set back to open');
+  else if(a==='unmove'){const ms=moves(l),m=ms[ms.length-1];put(l,{date:m.from,time:m.fromTime||'',status:m.from?'planned':'owed',moves:ms.slice(0,-1)},'Reschedule undone')}
+  else if(a==='del')save(()=>db.doc('lessons/'+id).delete(),'Lesson removed');
+  else if(a==='delterm')save(async()=>{const ids=lessons.filter(x=>x.term===id).map(x=>x.id);await db.doc('terms/'+id).delete();for(let i=0;i<ids.length;i+=6)await Promise.all(ids.slice(i,i+6).map(x=>db.doc('lessons/'+x).delete()))},'Term deleted');
+  else show(a,id)});
+$('dlg').addEventListener('close',()=>{open=null});
+$('term').addEventListener('change',e=>{cur=e.target.value;keep();draw()});
+$('newterm').addEventListener('click',()=>show('term'));$('edit').addEventListener('click',()=>show('edit'));
+$('copy').addEventListener('click',()=>{const t=terms.find(x=>x.id===cur),s=t.name+'\n'+KIDS.map(k=>{const ls=of(cur,k.id);return`\n${k.name} (${k.what.toLowerCase()}): ${ls.filter(l=>l.status==='done').length} of ${ls.length} received\n`+ls.map(l=>`${l.no}. ${when(l)}: ${isDue(l)?'not confirmed':{done:'received',planned:'booked',owed:'needs a new date',lost:'lost'}[l.status]}${moves(l).map(m=>`\n   Moved from ${long(m.from)} by ${m.by==='teacher'?'teacher':'us'}${m.reason?' ('+m.reason+')':''}`).join('')}`).join('\n')}).join('\n');
+  try{navigator.clipboard.writeText(s).then(()=>toast('Summary copied'),()=>toast('Copying was blocked on this device.'))}catch{toast('Copying was blocked on this device.')}});
+function start(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  if(ios&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches){$('load').hidden=true;$('install').hidden=false;$('i1').innerHTML=ART.drums;$('i2').innerHTML=ART.violin;return}
+  try{read()}catch{$('load').hidden=true;note('This phone is blocking saved data, so the register cannot open.');return}
+  useNames();navigator.storage?.persist?.().catch(()=>{});db=local;
+  db.collection('terms').onSnapshot(q=>{terms=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.created<b.created?1:-1);got.t=1;draw()});
+  db.collection('lessons').onSnapshot(q=>{lessons=q.docs.map(d=>({...d.data(),id:d.id}));got.l=1;draw()});
+}
+start();
+addEventListener('storage',e=>{if(e.key===KEY){read();useNames();fire()}});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});setInterval(()=>{if(!busy)draw()},60000);
+}
+</script></body></html>
